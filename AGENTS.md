@@ -36,3 +36,12 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## SouMike
+
+O SouMike é um projeto de preparação para concursos de Soldado PMDF, Agente PCDF e Escrivão PCDF. A etapa inicial cobre dependências, configuração local e pesquisa dos editais. Inicie telas, rotas e integrações apenas quando solicitado.
+
+- Preserve Next.js App Router, React, TypeScript estrito, Tailwind CSS, pnpm e o monólito modular. Use identificadores em inglês e textos de produto em português brasileiro.
+- Antes de implementar integrações, consulte a documentação oficial. Planeje autenticação sem senha com Better Auth, acesso a PostgreSQL via Drizzle e validação com Zod no servidor. Verifique autorização na operação e preserve dados privados.
+- Pesquise editais e retificações em fontes oficiais. Registre documento, URL, seção ou página e data da consulta. Nunca invente tópicos, fontes ou índices físicos. Diferencie edital anterior de uma nova abertura.
+- Registre os resultados em `docs/research/`. As verificações da base são `pnpm lint`, `pnpm typecheck` e `pnpm build`.

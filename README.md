@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SouMike
 
-## Getting Started
+Projeto inicial em Next.js, React, TypeScript e Tailwind. Dependências adicionadas nesta etapa: Zustand, Drizzle ORM com Drizzle Kit e driver Postgres.js, Better Auth com adaptador Drizzle, Resend para e-mail e Zod para validar a configuração do servidor.
 
-First, run the development server:
+A pesquisa de Soldado PMDF, Agente PCDF e Escrivão PCDF está nas [fontes dos editais](docs/research/sources.md).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+## Desenvolvimento
+
+Use Node.js 24 e pnpm 12.
+
+```sh
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+O scaffold está disponível em [localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## PostgreSQL e Better Auth
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copie `.env.example` para `.env.local`. Preencha `BETTER_AUTH_SECRET` com um segredo exclusivo, que pode ser gerado com `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
 
-## Learn More
+```sh
+docker compose up -d db
+pnpm db:migrate
+```
 
-To learn more about Next.js, take a look at the following resources:
+Use `pnpm db:generate --name=descricao` para gerar migrations a partir do schema. A migration inicial contém as tabelas padrão de autenticação do Better Auth.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+O adaptador fica em `lib/auth.ts`. A configuração prevê Google OAuth quando as duas variáveis forem fornecidas. A autenticação por senha está desativada. A aplicação ainda usa o scaffold original, e o endpoint de autenticação e os fluxos de login ficam para uma etapa posterior. Zustand está instalado para o primeiro estado de cliente que precisar de um store compartilhado.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Resend e código por e-mail
 
-## Deploy on Vercel
+O plugin Email OTP do Better Auth usa códigos de seis dígitos, válidos por cinco minutos, com armazenamento em hash e três tentativas de verificação. A configuração do remetente fica em `lib/mail.ts`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Configure `RESEND_API_KEY` e `EMAIL_FROM` em conjunto. Use em `EMAIL_FROM` apenas o endereço de e-mail de um domínio verificado no Resend. Em desenvolvimento, `DEV_LOG_OTP=true` direciona o código para o terminal do servidor. Essas opções estarão disponíveis ao integrar o endpoint de autenticação.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Use `pnpm lint`, `pnpm typecheck` e `pnpm build` para verificar a base.
